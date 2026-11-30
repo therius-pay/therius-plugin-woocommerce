@@ -7,10 +7,14 @@ class WC_Gateway_Therius extends WC_Payment_Gateway {
 
     const PRESENTER_CODE = 'woocommerce';
 
-    // Currencies with no minor unit — the major amount IS the minor-unit
-    // value (no ×100), exponent 0. Matches therius-sdk-example/src/lib/amount.ts.
-    private static $zero_decimal_currencies = array(
-        'JPY', 'KRW', 'VND', 'CLP', 'BIF', 'DJF', 'GNF', 'KMF', 'MGA', 'PYG', 'RWF', 'UGX', 'XAF', 'XOF', 'XPF',
+    // Currencies whose number of decimals is not 2 (code => decimals).
+    // Mirrors the Therius currency table: copy it from there, never from memory.
+    // therius-public-api's TestCurrencyDecimalCopies (therius repo) fails when this copy differs.
+    private static $currency_exponents = array(
+        'BIF' => 0, 'CLP' => 0, 'DJF' => 0, 'GNF' => 0, 'ISK' => 0, 'JPY' => 0, 'KMF' => 0, 'KRW' => 0, 'PYG' => 0,
+        'RWF' => 0, 'UGX' => 0, 'UYI' => 0, 'VND' => 0, 'VUV' => 0, 'XAF' => 0, 'XOF' => 0, 'XPF' => 0,
+        'BHD' => 3, 'IQD' => 3, 'JOD' => 3, 'KWD' => 3, 'LYD' => 3, 'OMR' => 3, 'TND' => 3,
+        'CLF' => 4,
     );
 
     public $testmode;
@@ -279,21 +283,18 @@ class WC_Gateway_Therius extends WC_Payment_Gateway {
 
     /**
      * Convert a major-unit amount (e.g. WC order total) to the minor-unit
-     * integer value the Therius API expects, honoring zero-decimal currencies.
+     * integer value the Therius API expects, using the currency's decimals.
      */
     private function to_minor_units( $major, $currency ) {
-        $currency = strtoupper( $currency );
-        if ( in_array( $currency, self::$zero_decimal_currencies, true ) ) {
-            return (int) round( $major );
-        }
-        return (int) round( $major * 100 );
+        return (int) round( $major * pow( 10, $this->currency_exponent( $currency ) ) );
     }
 
     /**
      * The `exponent` value to send alongside a minor-unit amount.
      */
     private function currency_exponent( $currency ) {
-        return in_array( strtoupper( $currency ), self::$zero_decimal_currencies, true ) ? 0 : 2;
+        $currency = strtoupper( $currency );
+        return isset( self::$currency_exponents[ $currency ] ) ? self::$currency_exponents[ $currency ] : 2;
     }
 
     /**
