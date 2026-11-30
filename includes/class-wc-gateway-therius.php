@@ -1484,7 +1484,7 @@ class WC_Gateway_Therius extends WC_Payment_Gateway {
         wp_enqueue_script( 'therius-sdk', $api_url . '/v1/sdk/js', array(), '1.0.0', true );
 
         // Enqueue our custom integration script
-        wp_enqueue_script( 'woocommerce_therius', plugins_url( 'assets/js/therius-checkout.js', dirname( __FILE__ ) ), array( 'therius-sdk', 'jquery' ), '1.0.0', true );
+        wp_enqueue_script( 'woocommerce_therius', plugins_url( 'assets/js/therius-checkout.js', dirname( __FILE__ ) ), array( 'therius-sdk', 'jquery' ), '1.0.1', true );
 
         wp_localize_script( 'woocommerce_therius', 'therius_params', $this->build_localized_params( $this->fetch_client_token() ) );
     }

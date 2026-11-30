@@ -50,7 +50,7 @@ class WC_Therius_Blocks_Support extends AbstractPaymentMethodType {
             'therius-blocks-integration',
             plugins_url( 'assets/js/therius-checkout-blocks.js', dirname( __FILE__ ) ),
             array( 'wc-blocks-registry', 'wc-settings', 'wp-element', 'therius-sdk' ),
-            '1.0.0',
+            '1.0.1',
             true
         );
 

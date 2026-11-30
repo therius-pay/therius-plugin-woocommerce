@@ -3,7 +3,7 @@
  * Plugin Name: Therius Payment Orchestration
  * Plugin URI: https://therius.io
  * Description: Therius Payment Orchestration for WooCommerce.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Therius
  * Author URI: https://therius.io
  * Text Domain: therius-woocommerce
